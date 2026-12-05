@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf2">
+  <link rel="manifest" href="./manifest-ffhxttg6.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-xz3w8473.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>AsturSurf · Gijón</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+  
+  <script>
+    // Runs before first paint, so a saved dark theme never flashes light.
+    // "theme" held the old auto/light/dark cycle, so a stale "light" would block the system theme.
+    localStorage.removeItem("theme");
+    const saved = localStorage.getItem("theme-override");
+    document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved
+      : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    // Colour palette (palette.js); classic unless another one was picked.
+    const palette = localStorage.getItem("palette");
+    document.documentElement.dataset.palette = ["classic", "calm", "gouache", "ligne"].includes(palette) ? palette : "classic";
+  </script>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    } }
+  </script>
+<link rel="stylesheet" crossorigin href="./index-aah5698k.css"><script type="module" crossorigin src="./index-3fhky8ye.js"></script></head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="logo" href="./"><span class="mark" aria-hidden="true">~<br>~</span>AsturSurf</a>
+    <button class="tb beach" popovertarget="drawer-beach" title="Beach: Gijón · San Lorenzo" aria-label="Beach: Gijón · San Lorenzo">📍<span class="beach-name">Gijón · San Lorenzo</span></button>
+    <span class="spacer"></span>
+    <button class="tb icon" popovertarget="drawer-level" id="level-toggle" title="Surfer level" aria-label="Surfer level">🐣</button>
+    <button id="lab-toggle" class="tb icon" aria-pressed="false" title="Lab: dev knobs, data source, refresh" aria-label="Lab">🛠️</button>
+    <button id="theme-toggle" class="tb icon" title="Theme" aria-label="Toggle theme"></button>
+    <button id="guide-toggle" class="tb icon" title="Help: the surf card and the 3D controls" aria-label="Help">?</button>
+  </header>
+  <div popover id="drawer-beach" class="drawer" aria-label="Beach"><button class="close" popovertarget="drawer-beach" popovertargetaction="hide" aria-label="Close">✕</button>
+    <h3>Beach</h3>
+    <ul class="drawer-list"><li><button aria-pressed="true">📍 Gijón · San Lorenzo</button></li></ul>
+  </div>
+  <div popover id="drawer-level" class="drawer" aria-label="Surfer level"><button class="close" popovertarget="drawer-level" popovertargetaction="hide" aria-label="Close">✕</button><h3>Level</h3><div id="profile-seg"></div><p class="muted lvl-note">Wind limits are offshore / cross / onshore. Draft levels; a local surf school will check them.</p></div>
+  <div class="stage">
+  <div id="hero">
+    <div id="stage" aria-label="3D view of San Lorenzo beach"></div>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tile" class="tile" aria-live="polite"></div>
+
+    <nav class="views" aria-label="Camera views and forecast time">
+      <div class="views-scroll">
+        <div class="seg" id="cam-toggle">
+          <button data-cam="map" title="Top-down map view">🗺️</button><button data-cam="iso" title="Overview: reset to the isometric view">✈️</button><button data-cam="boat" title="Reset to view from a boat">⛵</button><button data-cam="beach" title="Reset to view from the beach">🏖️</button>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <div class="webcams" id="webcams"></div>
+      </div>
+      <output id="time-label" class="sr">Now</output>
+      <button id="fullscreen-toggle" class="round" title="Fullscreen 3D view" aria-pressed="false">⛶</button>
+    </nav>
+  </div>
+  <main>
+    <div id="minimap" class="mm" role="slider" tabindex="0" aria-label="Forecast time: drag, or use the arrow keys (Shift: 10 min)"></div>
+    <section id="grid" class="grid-scroll" aria-label="Hour grid">Loading…</section>
+    <section id="table" aria-live="polite"></section>
+  </main>
+  </div>
+
+  <section class="ground" aria-hidden="true">
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+      <path class="l1" d="M0 30 Q100 0 220 22 T460 18 T720 26 T980 12 T1200 24 V320 H0 Z"/>
+      <path class="l2" d="M0 90 Q150 60 320 86 T640 80 T960 92 T1200 76 V320 H0 Z"/>
+      <path class="l3" d="M0 160 Q200 130 420 156 T820 150 T1200 146 V320 H0 Z"/>
+      <path class="l4" d="M0 230 Q240 206 520 228 T1200 220 V320 H0 Z"/>
+    </svg>
+    <div class="buried">
+      <span class="fossil" title="Ammonite">🐚</span>
+      <span class="board" title="Lost surfboard"></span>
+      <span class="bottle" title="Sidra"></span>
+      <span class="worm">〰</span>
+    </div>
+  </section>
+  <footer>
+    <p>Fecho en Xixón 🖤<br>Data <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · Map <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL), buildings © <a href="https://www.catastro.hacienda.gob.es/">Catastro</a> (CC BY 4.0; wall colours derived from its façade photos), roof colours from PNOA-LiDAR 2020 (IGN, CC BY 4.0), terrain © <a href="https://www.ign.es/">IGN</a> (CC BY 4.0), beach and coast: obra derivada de LiDAR-PNOA-cob2 2015-2021 CC-BY 4.0 <a href="https://www.scne.es/">scne.es</a></p>
+  </footer>
+
+  <aside id="guide" class="panel" popover="manual" aria-label="Help"><button class="close" data-close aria-label="Close">✕</button><div id="guide-body"></div><section id="help"><h2>3D controls</h2><div id="help-body"></div></section></aside>
+  
+</body>
+</html>

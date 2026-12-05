@@ -1,0 +1,11 @@
+{
+  "name": "AsturSurf · Gijón",
+  "short_name": "AsturSurf",
+  "description": "Surf forecast and tide for Playa de San Lorenzo, Gijón.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3ecdf",
+  "theme_color": "#fffaf2",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
